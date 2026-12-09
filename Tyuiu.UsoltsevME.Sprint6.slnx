@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Task0/">
+    <Project Path="Tyuiu.UsoltsevME.Sprint6.Task0.V28.Lib/Tyuiu.UsoltsevME.Sprint6.Task0.V28.Lib.csproj" />
+    <Project Path="Tyuiu.UsoltsevME.Sprint6.Task0.V28.Test/Tyuiu.UsoltsevME.Sprint6.Task0.V28.Test.csproj" />
+    <Project Path="Tyuiu.UsoltsevME.Sprint6.Task0.V28/Tyuiu.UsoltsevME.Sprint6.Task0.V28.csproj" />
+  </Folder>
+  <Project Path="Tyuiu.UsoltsevME.Sprint6.Task0.V28.WinForms/Tyuiu.UsoltsevME.Sprint6.Task0.V28.WinForms.csproj" />
+</Solution>
