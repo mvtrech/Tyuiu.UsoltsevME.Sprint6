@@ -41,4 +41,10 @@
     <Project Path="Tyuiu.UsoltsevME.Sprint6.Task6.V11.WinForms/Tyuiu.UsoltsevME.Sprint6.Task6.V11.WinForms.csproj" Id="9aae984f-6f70-4125-8a65-08c5119b9bc3" />
     <Project Path="Tyuiu.UsoltsevME.Sprint6.Task6.V11/Tyuiu.UsoltsevME.Sprint6.Task6.V11.csproj" Id="247d4eae-f4a0-45b7-bb50-f114c788ce9b" />
   </Folder>
+  <Folder Name="/Task7/">
+    <Project Path="Tyuiu.UsoltsevME.Sprint6.Task7.V16.Lib/Tyuiu.UsoltsevME.Sprint6.Task7.V16.Lib.csproj" Id="c26a5d3f-13e8-4edd-84c3-2fc777b042f0" />
+    <Project Path="Tyuiu.UsoltsevME.Sprint6.Task7.V16.Test/Tyuiu.UsoltsevME.Sprint6.Task7.V16.Test.csproj" Id="a9cddd74-deba-4379-a341-229dcb224bd5" />
+    <Project Path="Tyuiu.UsoltsevME.Sprint6.Task7.V16.WinForms/Tyuiu.UsoltsevME.Sprint6.Task7.V16.WinForms.csproj" Id="6ed7b0fe-40a2-45c1-8bf3-e82fa7555237" />
+    <Project Path="Tyuiu.UsoltsevME.Sprint6.Task7.V16/Tyuiu.UsoltsevME.Sprint6.Task7.V16.csproj" Id="8cec2a3f-5025-4c7e-a77b-58422bf65b92" />
+  </Folder>
 </Solution>
