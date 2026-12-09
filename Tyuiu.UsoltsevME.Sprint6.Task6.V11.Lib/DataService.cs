@@ -1,4 +1,4 @@
-﻿
+
 using System;
 using System.IO;
 using tyuiu.cources.programming.interfaces.Sprint6;
@@ -22,12 +22,12 @@ namespace Tyuiu.UsoltsevME.Sprint6.Task6.V11.Lib
 
                 if (words.Length >= 2)
                 {
-                    result += words[words.Length - 2];
-                }
+                    if (result != "")
+                    {
+                        result += " ";
+                    }
 
-                if (i < lines.Length - 1)
-                {
-                    result += Environment.NewLine;
+                    result += words[words.Length - 2];
                 }
             }
 
