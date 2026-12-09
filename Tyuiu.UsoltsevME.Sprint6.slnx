@@ -21,6 +21,12 @@
     <Project Path="Tyuiu.UsoltsevME.Sprint6.Task3.V9.Lib/Tyuiu.UsoltsevME.Sprint6.Task3.V9.Lib.csproj" Id="c9b0260e-b033-4e6d-81a1-413011ef0bca" />
     <Project Path="Tyuiu.UsoltsevME.Sprint6.Task3.V9.Test/Tyuiu.UsoltsevME.Sprint6.Task3.V9.Test.csproj" Id="5094bf6a-119e-48a9-8504-a3895d701588" />
     <Project Path="Tyuiu.UsoltsevME.Sprint6.Task3.V9.WinForms/Tyuiu.UsoltsevME.Sprint6.Task3.V9.WinForms.csproj" Id="8eafaa29-9f74-4ffd-be70-7313990701d4" />
+    <Project Path="Tyuiu.UsoltsevME.Sprint6.Task3.V9/Tyuiu.UsoltsevME.Sprint6.Task3.V9.csproj" Id="bdf43aa9-f665-4099-b444-d526c434a6a7" />
   </Folder>
-  <Project Path="Tyuiu.UsoltsevME.Sprint6.Task3.V9/Tyuiu.UsoltsevME.Sprint6.Task3.V9.csproj" Id="bdf43aa9-f665-4099-b444-d526c434a6a7" />
+  <Folder Name="/Task4/">
+    <Project Path="Tyuiu.UsoltsevME.Sprint6.Task4.V3.Lib/Tyuiu.UsoltsevME.Sprint6.Task4.V3.Lib.csproj" Id="13c965b6-20a7-4670-a650-99b07129dfd2" />
+    <Project Path="Tyuiu.UsoltsevME.Sprint6.Task4.V3.Test/Tyuiu.UsoltsevME.Sprint6.Task4.V3.Test.csproj" Id="d59e4ebd-52c7-46e2-b6b6-011bd04ef31b" />
+    <Project Path="Tyuiu.UsoltsevME.Sprint6.Task4.V3.WinForms/Tyuiu.UsoltsevME.Sprint6.Task4.V3.WinForms.csproj" Id="ea8e8555-db02-486e-a725-3f8a44969527" />
+    <Project Path="Tyuiu.UsoltsevME.Sprint6.Task4.V3/Tyuiu.UsoltsevME.Sprint6.Task4.V3.csproj" Id="fb40e48f-b65b-4ff5-94b8-ea4c7a044288" />
+  </Folder>
 </Solution>
