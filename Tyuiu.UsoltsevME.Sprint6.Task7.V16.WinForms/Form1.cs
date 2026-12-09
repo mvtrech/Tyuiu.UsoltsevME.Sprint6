@@ -1,6 +1,5 @@
 
 using System;
-using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
 using Tyuiu.UsoltsevME.Sprint6.Task7.V16.Lib;
@@ -9,108 +8,42 @@ namespace Tyuiu.UsoltsevME.Sprint6.Task7.V16.WinForms
 {
     public partial class Form1 : Form
     {
-        private DataGridView dataGridViewIn;
-        private DataGridView dataGridViewOut;
-        private Button buttonOpen;
-        private Button buttonSave;
-        private OpenFileDialog openFileDialog;
-        private SaveFileDialog saveFileDialog;
-
         private int[,] resultMatrix;
 
         public Form1()
         {
             InitializeComponent();
 
-            this.Text = "Обработка матрицы";
-            this.Size = new Size(1000, 650);
-
-            Label labelIn = new Label();
-            labelIn.Text = "Исходная матрица:";
-            labelIn.Location = new Point(20, 20);
-            labelIn.AutoSize = true;
-            this.Controls.Add(labelIn);
-
-            dataGridViewIn = new DataGridView();
-            dataGridViewIn.Location = new Point(20, 50);
-            dataGridViewIn.Size = new Size(450, 430);
-            dataGridViewIn.AllowUserToAddRows = false;
-            dataGridViewIn.ReadOnly = true;
-            this.Controls.Add(dataGridViewIn);
-
-            Label labelOut = new Label();
-            labelOut.Text = "Результат:";
-            labelOut.Location = new Point(500, 20);
-            labelOut.AutoSize = true;
-            this.Controls.Add(labelOut);
-
-            dataGridViewOut = new DataGridView();
-            dataGridViewOut.Location = new Point(500, 50);
-            dataGridViewOut.Size = new Size(450, 430);
-            dataGridViewOut.AllowUserToAddRows = false;
-            dataGridViewOut.ReadOnly = true;
-            this.Controls.Add(dataGridViewOut);
-
-            buttonOpen = new Button();
-            buttonOpen.Text = "Открыть файл и обработать";
-            buttonOpen.Location = new Point(250, 510);
-            buttonOpen.Size = new Size(220, 40);
             buttonOpen.Click += buttonOpen_Click;
-            this.Controls.Add(buttonOpen);
-
-            buttonSave = new Button();
-            buttonSave.Text = "Сохранить результат";
-            buttonSave.Location = new Point(500, 510);
-            buttonSave.Size = new Size(220, 40);
             buttonSave.Click += buttonSave_Click;
-            buttonSave.Enabled = false;
-            this.Controls.Add(buttonSave);
-
-            openFileDialog = new OpenFileDialog();
-            openFileDialog.Filter =
-                "Текстовые и CSV файлы (*.txt;*.csv)|*.txt;*.csv|Все файлы (*.*)|*.*";
-
-            saveFileDialog = new SaveFileDialog();
-            saveFileDialog.Filter = "CSV файлы (*.csv)|*.csv";
-            saveFileDialog.FileName = "OutPutFileTask7.csv";
         }
 
         private void buttonOpen_Click(object sender, EventArgs e)
         {
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+
+            openFileDialog.Filter = "CSV files (*.csv)|*.csv|Text files (*.txt)|*.txt|All files (*.*)|*.*";
+
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
-                try
+                DataService ds = new DataService();
+
+                int[,] matrix = ds.GetMatrix(openFileDialog.FileName);
+
+                ShowMatrix(dataGridViewIn, matrix);
+
+                resultMatrix = (int[,])matrix.Clone();
+
+                // Заменяем нечётные числа пятой строки на -1
+                for (int j = 0; j < resultMatrix.GetLength(1); j++)
                 {
-                    DataService ds = new DataService();
-
-                    int[,] matrix = ds.GetMatrix(openFileDialog.FileName);
-
-                    ShowMatrix(dataGridViewIn, matrix);
-
-                    resultMatrix = (int[,])matrix.Clone();
-
-                    if (resultMatrix.GetLength(0) < 5)
+                    if (resultMatrix[4, j] % 2 != 0)
                     {
-                        MessageBox.Show("В матрице меньше пяти строк!");
-                        return;
+                        resultMatrix[4, j] = -1;
                     }
-
-                    for (int j = 0; j < resultMatrix.GetLength(1); j++)
-                    {
-                        if (resultMatrix[4, j] % 2 != 0)
-                        {
-                            resultMatrix[4, j] = -1;
-                        }
-                    }
-
-                    ShowMatrix(dataGridViewOut, resultMatrix);
-
-                    buttonSave.Enabled = true;
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Ошибка при чтении файла: " + ex.Message);
-                }
+
+                ShowMatrix(dataGridViewOut, resultMatrix);
             }
         }
 
@@ -118,61 +51,58 @@ namespace Tyuiu.UsoltsevME.Sprint6.Task7.V16.WinForms
         {
             if (resultMatrix == null)
             {
+                MessageBox.Show("Сначала откройте файл!");
                 return;
             }
 
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+
+            saveFileDialog.FileName = "OutPutFileTask7.csv";
+            saveFileDialog.Filter = "CSV files (*.csv)|*.csv";
+
             if (saveFileDialog.ShowDialog() == DialogResult.OK)
             {
-                try
+                using (StreamWriter writer = new StreamWriter(saveFileDialog.FileName))
                 {
-                    using (StreamWriter writer =
-                        new StreamWriter(saveFileDialog.FileName))
+                    for (int i = 0; i < resultMatrix.GetLength(0); i++)
                     {
-                        for (int i = 0; i < resultMatrix.GetLength(0); i++)
+                        string line = "";
+
+                        for (int j = 0; j < resultMatrix.GetLength(1); j++)
                         {
-                            string line = "";
+                            line += resultMatrix[i, j];
 
-                            for (int j = 0; j < resultMatrix.GetLength(1); j++)
+                            if (j < resultMatrix.GetLength(1) - 1)
                             {
-                                line += resultMatrix[i, j];
-
-                                if (j < resultMatrix.GetLength(1) - 1)
-                                {
-                                    line += ",";
-                                }
+                                line += ";";
                             }
-
-                            writer.WriteLine(line);
                         }
-                    }
 
-                    MessageBox.Show("Файл успешно сохранён!");
+                        writer.WriteLine(line);
+                    }
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Ошибка при сохранении: " + ex.Message);
-                }
+
+                MessageBox.Show("Файл успешно сохранён!");
             }
         }
 
         private void ShowMatrix(DataGridView grid, int[,] matrix)
         {
-            grid.Columns.Clear();
             grid.Rows.Clear();
+            grid.Columns.Clear();
 
-            int rows = matrix.GetLength(0);
-            int columns = matrix.GetLength(1);
+            grid.ColumnCount = matrix.GetLength(1);
 
-            for (int j = 0; j < columns; j++)
+            for (int j = 0; j < matrix.GetLength(1); j++)
             {
-                grid.Columns.Add("Column" + j, (j + 1).ToString());
+                grid.Columns[j].HeaderText = (j + 1).ToString();
             }
 
-            for (int i = 0; i < rows; i++)
+            for (int i = 0; i < matrix.GetLength(0); i++)
             {
-                object[] row = new object[columns];
+                object[] row = new object[matrix.GetLength(1)];
 
-                for (int j = 0; j < columns; j++)
+                for (int j = 0; j < matrix.GetLength(1); j++)
                 {
                     row[j] = matrix[i, j];
                 }
